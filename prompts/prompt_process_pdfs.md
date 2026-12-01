@@ -37,7 +37,8 @@ After all PDFs have been processed:
    - **PyPI package names** that might imply a ReadTheDocs site — flag these for the user.
    - Only populate `github` and `readthedocs` for `led_by_kinney=TRUE` publications.
 10. **Re-sort the CSV globally by running `uv run --no-project backend/sort_publications.py`.** This is the final step on the CSV — do not hand-sort rows. The script sorts within each year by: (1) `led_by_kinney=TRUE` first, (2) preprints (row has a `preprint` URL but no `paper` URL) before published, (3) most recent `date` first, with rows missing month/day falling to the end of their subgroup. Year-level ordering on the website is automatic; the CSV's year-section ordering is preserved by the script.
-11. Report to the user what was processed, what links were found, and any issues.
+11. **Start a local preview server so the user can check the changes.** If anything on the website was altered (CSV rows, PDFs, etc.), check whether a server is already running with `lsof -nP -iTCP:8000 -sTCP:LISTEN`; if not, start one from the repository root in the background with `python3 -m http.server 8000`. Then give the user the link to the publications page: <http://localhost:8000/publications/> (remind them to hard-refresh, Cmd+Shift+R, since the browser may cache the CSV).
+12. Report to the user what was processed, what links were found, and any issues.
 
 Notes:
 - PDFs and SI should be stored for ALL publications AND preprints (both led_by_kinney=TRUE and FALSE).
